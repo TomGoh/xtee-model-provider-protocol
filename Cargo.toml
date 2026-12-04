@@ -6,7 +6,7 @@ license = "Apache-2.0"
 description = "LSP/1 wire protocol for model-provider relays"
 repository = "https://github.com/TomGoh/xtee-model-provider-protocol"
 readme = "README.md"
-include = ["Cargo.toml", "LICENSE", "README.md", "src/**", "docs/contracts/**"]
+include = ["Cargo.toml", "LICENSE", "README.md", "src/**", "docs/**"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }

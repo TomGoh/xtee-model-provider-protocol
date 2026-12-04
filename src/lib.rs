@@ -1,4 +1,4 @@
-//! LSP/1 framing and closed request metadata validation.
+#![doc = include_str!("../README.md")]
 
 mod stream;
 pub use stream::*;

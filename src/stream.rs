@@ -43,7 +43,7 @@ impl MutationIntent {
         {
             Ok(())
         } else {
-            Err(invalid("invalid TIPC mutation identity"))
+            Err(invalid("invalid LSP mutation identity"))
         }
     }
 }
@@ -60,7 +60,7 @@ pub fn mutation_intent<P>(frame: &Frame<P>) -> io::Result<Option<MutationIntent>
     let field = |name| {
         text(&frame.metadata, name)
             .map(str::to_owned)
-            .map_err(|_| invalid("missing TIPC mutation identity"))
+            .map_err(|_| invalid("missing LSP mutation identity"))
     };
     let intent = MutationIntent {
         namespace: field("namespace")?,
@@ -79,6 +79,7 @@ fn invalid(message: &'static str) -> io::Error {
 ///
 /// The caller owns deadlines and must discard the session after a failed I/O
 /// exchange. A validation error before a write leaves the stream untouched.
+/// If the writer buffers output, flush it through `get_mut` before reading.
 pub struct LspStream<S> {
     io: S,
 }
@@ -182,8 +183,8 @@ impl<S: Read + Write> LspStream<S> {
         self.io.write_all(bytes)
     }
 
-    /// Send the serialized BODY_CHUNK prefix and borrowed body with the same
-    /// TLS record boundaries as a contiguous frame.
+    /// Send a serialized BODY_CHUNK prefix and its borrowed body with
+    /// vectored I/O.
     pub fn send_upload_with_limit(
         &mut self,
         prefix: &[u8],
@@ -337,7 +338,7 @@ fn frame_extent(bytes: &[u8], maximum: usize) -> io::Result<usize> {
 
 fn validate_frame_extent(bytes: &[u8], maximum: usize) -> io::Result<()> {
     if frame_extent(bytes, maximum)? != bytes.len() {
-        return Err(invalid("TIPC LSP frame length mismatch"));
+        return Err(invalid("LSP frame length mismatch"));
     }
     Ok(())
 }

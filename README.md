@@ -14,12 +14,12 @@ other implementations of `Read + Write`.
 
 ## Get started
 
-Add the Git dependency to your Cargo manifest. Set `rev` to a tested commit
-when building a release.
+Add the crate from crates.io. Commit your application's `Cargo.lock` to
+record the dependency versions used for a release.
 
 ```toml
 [dependencies]
-xtee-model-provider-protocol = { git = "https://github.com/TomGoh/xtee-model-provider-protocol.git" }
+xtee-model-provider-protocol = "0.1.0"
 serde_json = "1"
 ```
 
